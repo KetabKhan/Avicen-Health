@@ -152,6 +152,17 @@ a { color: var(--gold-deep); text-decoration: none; }
 .nav a:not(.btn)[aria-current="page"]::after { transform: scaleX(1); }
 .nav a:not(.btn)[aria-current="page"] { color: var(--gold-deep); }
 
+/* Language switch — set apart from the nav links so it does not read as one. */
+.lang-switch {
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.lang-switch:hover { color: var(--gold-deep); border-bottom-color: var(--gold); }
+
 .nav-toggle {
   display: none;
   background: none; border: 1px solid var(--rule);
