@@ -16,23 +16,49 @@
     onScroll();
   }
 
-  /* ---- Mobile navigation ---- */
+  /* ---- Mobile navigation ----
+     The panel is hidden with `visibility` as well as a transform, so its links
+     are not reachable by keyboard while it is closed. */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");
   if (toggle && nav) {
-    var setNav = function (open) {
+    var isOpen = function () {
+      return toggle.getAttribute("aria-expanded") === "true";
+    };
+    var setNav = function (open, returnFocus) {
       toggle.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
       document.body.style.overflow = open ? "hidden" : "";
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      if (open) {
+        var first = nav.querySelector("a");
+        if (first) first.focus();
+      } else if (returnFocus) {
+        toggle.focus();
+      }
     };
+
     toggle.addEventListener("click", function () {
-      setNav(toggle.getAttribute("aria-expanded") !== "true");
+      setNav(!isOpen());
     });
+
+    /* A tap on a link, or anywhere outside the panel, closes it. */
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) setNav(false);
     });
+    document.addEventListener("click", function (e) {
+      if (!isOpen()) return;
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) setNav(false, true);
+    });
+
     addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setNav(false);
+      if (e.key === "Escape" && isOpen()) setNav(false, true);
+    });
+
+    /* Widening past the breakpoint must not leave the page scroll-locked. */
+    addEventListener("resize", function () {
+      if (window.innerWidth > 900 && isOpen()) setNav(false);
     });
   }
 
