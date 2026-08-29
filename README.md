@@ -25,7 +25,7 @@ terms.html               Terms of Service
 404.html                 Not found
 assets/css/site.css      Design tokens, layout, components, motion
 assets/js/site.js        Mobile nav, scroll reveal, mailto form
-assets/img/              Logo and favicon
+assets/img/              Logo, favicon, and the two hero photographs
 ```
 
 ## Notes
@@ -39,6 +39,10 @@ assets/img/              Logo and favicon
 - **Motion respects `prefers-reduced-motion`.** All animation is disabled when the visitor's
   system asks for reduced motion.
 - Headings load Cormorant Garamond from Google Fonts; body text uses the system UI stack.
+- **Hero photographs** (`aesthetics.jpg`, `virtual-care.jpg`) are carried over from the previous
+  site, where they were inlined as base64. They are stored as ordinary image files and applied as
+  faded, masked backgrounds via the `hero-photo--*` classes — never behind the headline, so text
+  contrast is unaffected.
 
 ## Deploying
 
