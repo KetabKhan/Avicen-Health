@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# The 404 page also carries a noindex meta tag.
+Disallow: /404.html
+Disallow: /fa/404.html
+
 Sitemap: https://www.avicenhealth.ca/sitemap.xml

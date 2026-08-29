@@ -71,6 +71,32 @@ isolate`) so the bidi algorithm cannot reorder them.
   faded, masked backgrounds via the `hero-photo--*` classes — never behind the headline, so text
   contrast is unaffected.
 
+## Technical SEO
+
+- **Canonicals and hreflang.** Every indexable page declares a canonical plus three `hreflang`
+  alternates (`en-CA`, `fa`, `x-default` → English). The 404 pages declare neither and carry
+  `noindex, follow`.
+- **`sitemap.xml`** lists all 14 indexable URLs with `lastmod`, `changefreq`, `priority`, and
+  `xhtml:link` alternates on every entry, so each URL names its whole language set. The 404s are
+  excluded and also disallowed in `robots.txt`.
+- **Structured data** (20 JSON-LD blocks, all validated): `MedicalClinic` with address, hours,
+  service list and area served on both home pages; `WebSite` referencing the clinic as publisher;
+  `FAQPage` on the two pages that carry FAQs, in both locales; `BreadcrumbList` on every page
+  below the home page. The FAQ schema is generated from the rendered `<details>` markup, so it
+  cannot drift from what a visitor sees — a Google requirement.
+- **Social cards.** `assets/img/og-image.jpg` is 1200×630 (`summary_large_image`), with
+  dimensions and alt text declared. It replaced the 160px logo, which was below the minimum every
+  platform accepts.
+- **`site.webmanifest`** with theme colour and a 192px icon. Paths are relative, so the site works
+  both at a domain root and under a GitHub Pages project subpath.
+- Titles are ≤65 characters, descriptions 50–165, and every title and description is unique.
+
+> **Before launch:** every canonical, `hreflang` and sitemap URL points at
+> `https://www.avicenhealth.ca/`, which currently serves the old WordPress site. Until DNS is
+> pointed at GitHub Pages, this site is telling search engines its content lives at a URL serving
+> something else. Either complete the cutover, or rewrite those absolute URLs to the
+> `github.io` address while it is a staging mirror.
+
 ## Deploying
 
 Push to `main`, then in **Settings → Pages** set the source to branch `main`, folder `/ (root)`.

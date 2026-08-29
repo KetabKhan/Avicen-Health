@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics in Ontario</title>
+<title>Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics</title>
 <meta name="description" content="Premium Primary Care, Preventive Health, and Medical Aesthetics Clinic led by licensed Nurse Practitioners.">
 <link rel="canonical" href="https://www.avicenhealth.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://www.avicenhealth.ca/">
@@ -12,15 +12,21 @@
 <meta name="theme-color" content="#fbf8ef">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avicen Health">
-<meta property="og:title" content="Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics in Ontario">
+<meta property="og:title" content="Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics">
 <meta property="og:description" content="Premium Primary Care, Preventive Health, and Medical Aesthetics Clinic led by licensed Nurse Practitioners.">
 <meta property="og:url" content="https://www.avicenhealth.ca/">
-<meta property="og:image" content="https://www.avicenhealth.ca/assets/img/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics in Ontario">
+<meta property="og:image" content="https://www.avicenhealth.ca/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A nurse practitioner assessing a patient at Avicen Health.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.avicenhealth.ca/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="A nurse practitioner assessing a patient at Avicen Health.">
+<meta name="twitter:title" content="Avicen Health — NP-Led Primary Care &amp; Medical Aesthetics">
 <meta name="twitter:description" content="Premium Primary Care, Preventive Health, and Medical Aesthetics Clinic led by licensed Nurse Practitioners.">
+<link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet"
@@ -31,9 +37,13 @@
 {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
+  "@id": "https://www.avicenhealth.ca/#clinic",
   "name": "Avicen Health",
   "description": "Premium Primary Care, Preventive Health, and Medical Aesthetics Clinic led by licensed Nurse Practitioners.",
   "url": "https://www.avicenhealth.ca/",
+  "inLanguage": "en-CA",
+  "logo": "https://www.avicenhealth.ca/assets/img/logo.png",
+  "image": "https://www.avicenhealth.ca/assets/img/og-image.jpg",
   "telephone": "+1-647-847-4420",
   "faxNumber": "+1-647-847-4421",
   "email": "info@avicenhealth.ca",
@@ -44,11 +54,60 @@
     "addressRegion": "ON",
     "addressCountry": "CA"
   },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Ontario"
+  },
+  "availableService": [
+    {
+      "@type": "MedicalTherapy",
+      "name": "Primary Care"
+    },
+    {
+      "@type": "MedicalTherapy",
+      "name": "Weight Loss"
+    },
+    {
+      "@type": "MedicalTherapy",
+      "name": "Diabetes Care"
+    },
+    {
+      "@type": "MedicalTherapy",
+      "name": "Mental Health"
+    },
+    {
+      "@type": "MedicalTherapy",
+      "name": "Medical Aesthetics"
+    },
+    {
+      "@type": "MedicalTherapy",
+      "name": "Virtual Care"
+    }
+  ],
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
     "opens": "08:00",
     "closes": "17:00"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.avicenhealth.ca/#website",
+  "url": "https://www.avicenhealth.ca/",
+  "name": "Avicen Health",
+  "inLanguage": "en-CA",
+  "publisher": {
+    "@id": "https://www.avicenhealth.ca/#clinic"
   }
 }
 </script>
@@ -64,9 +123,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
             aria-label="Menu"><span></span></button>
     <nav class="nav" id="nav">
-      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
-      <a href="services.html">Services</a>
       <a href="patient-resources.html">Patient Resources</a>
       <a href="contact.html">Contact</a>
       <a class="lang-switch" href="fa/index.html" lang="fa" dir="rtl">فارسی</a>
@@ -213,6 +270,13 @@
           <span class="brand-name">Avicen Health</span>
         </span>
         <p>Primary Care &amp; Medical Aesthetics. Personalized For You.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
       </div>
       <div>
         <h3>Contact</h3>

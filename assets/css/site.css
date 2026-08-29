@@ -689,7 +689,8 @@ a { color: var(--gold-deep); text-decoration: none; }
 }
 .footer-grid {
   display: grid; gap: var(--gap);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  /* Five columns since Pages joined; narrows to four then two as space runs out. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   padding-bottom: 2.5rem;
   border-bottom: 1px solid rgba(255, 253, 247, .13);
 }
