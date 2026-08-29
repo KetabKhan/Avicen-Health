@@ -5,18 +5,35 @@
    site.css is left untouched so the English site cannot regress.
    ========================================================================== */
 
+/* Sahel by Saber Rastikerdar, SIL Open Font License 1.1 — bundled locally,
+   so the Farsi pages make no third-party font request at all. One variable
+   file covers the whole 300-900 weight axis in 37 KB. */
+@font-face {
+  font-family: "Sahel";
+  src: url("../fonts/Sahel-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Noto Naskh Arabic carries the serif voice of Cormorant Garamond;
-     Vazirmatn replaces the system sans for body copy. */
-  --serif: "Noto Naskh Arabic", "Vazirmatn", Tahoma, serif;
-  --sans:  "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  /* Sahel carries both roles in Farsi; hierarchy comes from weight rather
+     than from a serif/sans pairing, which has no equivalent here. */
+  --serif: "Sahel", Tahoma, "Segoe UI", sans-serif;
+  --sans:  "Sahel", Tahoma, "Segoe UI", sans-serif;
 }
 
 body { font-family: var(--sans); }
 
-/* Persian needs a little more leading and no tightening. */
-h1, h2, h3, h4 { letter-spacing: 0; line-height: 1.35; }
+/* Persian needs a little more leading and no tightening. Headings carry more
+   weight than in English, where the serif did that work. */
+h1, h2, h3, h4 { letter-spacing: 0; line-height: 1.4; font-weight: 600; }
+h1 { line-height: 1.3; }
 body { line-height: 1.9; }
+
+/* Small labels need weight to register without uppercasing. */
+.eyebrow, .site-footer h3, .field label, .brand-name, .step-num { font-weight: 600; }
+.btn { font-weight: 500; }
 
 /* Latin-derived tracking and uppercasing do not apply to Persian script. */
 .eyebrow, .btn, .arrow-link, .nav a:not(.btn), .field label,

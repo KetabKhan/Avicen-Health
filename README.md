@@ -28,6 +28,7 @@ assets/css/site.css      Design tokens, layout, components, motion
 assets/css/rtl.css       Farsi type stack and directional mirroring
 assets/js/site.js        Mobile nav, scroll reveal, mailto form
 assets/img/              Logo, favicon, and the two hero photographs
+assets/fonts/            Sahel (bundled, OFL) for the Farsi pages
 ```
 
 ## Languages
@@ -37,9 +38,15 @@ one-to-one. Each page links to its counterpart from the header, and the two are 
 `hreflang` (`en-CA`, `fa`, `x-default`) so search engines treat them as one page in two locales.
 
 `rtl.css` loads only on the Farsi pages, after `site.css`, and does two things: swaps the Latin
-type stack for Vazirmatn and Noto Naskh Arabic, and mirrors every directional rule — leading
-hairlines, the arrow glyph, the mobile panel's slide direction, the hero photo's edge, and the
-FAQ chevron. `site.css` is never modified for Farsi, so the English site cannot regress.
+type stack for Sahel, and mirrors every directional rule — leading hairlines, the arrow glyph, the
+mobile panel's slide direction, the hero photo's edge, and the FAQ chevron. `site.css` is never
+modified for Farsi, so the English site cannot regress.
+
+**Sahel** (Saber Rastikerdar, [SIL OFL 1.1](assets/fonts/Sahel-OFL.txt)) is bundled in
+`assets/fonts/` rather than fetched from a CDN, so the Farsi pages make no third-party request at
+all. It ships as a single variable file covering the 300–900 weight axis in 37 KB — less than a
+third of what the three static weights would cost. Farsi has no serif/sans pairing to mirror the
+English design, so hierarchy comes from weight instead: headings at 600, body at 400.
 
 Latin runs inside Farsi text — the street address, phone, fax, email, Ontario statute citations,
 and product names such as Accuro EMR — are wrapped in `.ltr` (`direction: ltr; unicode-bidi:
